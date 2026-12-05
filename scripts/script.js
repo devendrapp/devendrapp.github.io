@@ -1225,8 +1225,8 @@ async function loadM3U(lst){
 async function overhaul(){
   
   const lastMediaUpdateOn = localStorage.getItem(lastMediaUpdateOnKey);
-  const oneDayAgo = new Date(Date.now() -  24 * 60 * 60 * 1000);
-  if (!lastMediaUpdateOn || new Date(lastMediaUpdateOn) <= oneDayAgo)   
+  const oneMonthAgo = new Date(Date.now() -  30 * 24 * 60 * 60 * 1000);
+  if (!lastMediaUpdateOn || new Date(lastMediaUpdateOn) <= oneMonthAgo)   
   {
         
   }else{
@@ -1405,7 +1405,7 @@ async function main() {
     }
   }
 
-  await weeklyAppUpdate();
+  //await weeklyAppUpdate();
   defaultContent();
   await overhaul();
   quickFilters();
